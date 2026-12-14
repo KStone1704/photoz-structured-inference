@@ -1,0 +1,13 @@
+{
+  "seed": 14001,
+  "train": 280,
+  "test": 100,
+  "atoms": 4,
+  "wavelength_knots": 32,
+  "redshift_cells": 24,
+  "redshift_max": 1.5,
+  "amplitude_scale": 1.0,
+  "flux_error": 0.025,
+  "penalty": 0.08,
+  "maxiter": 200
+}
