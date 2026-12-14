@@ -1,0 +1,7 @@
+# Round 1 · Baselines and the selection gap
+
+Round 1 established the local evaluation harness for direct tomographic classification, point regression, individual conditional distributions and group redshift histograms. It inventoried two simulations, two simulated depths, two task sets, and five DDF fields per scenario. Sky positions were used to detect common objects and define splits. The inputs to prediction excluded sky position and identity.
+
+In the original DDF00 design, fits used 24,000 references, calibration 6,000, and evaluation 6,000 per scenario. Three seeds gave mean BA 0.8814 for direct LightGBM, 0.8784 for direct CatBoost and 0.8269 for LightGBM regression followed by binning. The joint Gaussian mixture was a useful density control. Multi-depth learning, Extreme Deconvolution (XD), transfer weighting, proxy labels and missingness were explored. Equal observation counts at two depths can correspond to different amounts of independent information. A fixed rule for A exposed the different behavior of point histograms, calibrated reference counts and PDF stacking for B.
+
+TS2 DDF00 reference labels were extremely sparse at $i\ge24$, with roughly one to two per thousand labeled objects in that regime. The corresponding WFD fractions exceeded one half. Reference validation therefore misses a substantial part of the photometric support. Historical partition choices and the early probability bug are documented in [Audit 1](../audits/round-1.md). The next round isolated why coordinate changes and template restrictions affected learning.
