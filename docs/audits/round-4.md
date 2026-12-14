@@ -1,0 +1,28 @@
+# Round 4 · Independent computational audit
+
+This separate retrospective review is the controlling record for the Round 4 conclusions. It rebuilt split roles, replayed original scores, continued selected fits, and tested new counterexamples without WFD labels. Independence refers to the audit pass, with the same underlying research data and an AI-assisted workflow.
+
+## Data roles and scoring
+
+- Scene IDs 0–3 are TS1 Cardinal 1yr, Cardinal 4yr, Flagship 1yr and Flagship 4yr. IDs 4–7 repeat the order in TS2. TS3 here concerns simulated joint uncertainty.
+- The original DDF00 recipe grouped exact sky keys across task/depth within a simulation. It prioritized 4×4 blocks 3, 4, 9 and 14 for the outer union, then 0 and 15 for the inner union, and shuffled pools with seed 14001. The outer pool supplied 2,400 evaluation and 1,500 local calibration references. Training pools supplied 1,500 external calibration and 4,000 primary fit references. The first 1,000 inner objects supplied neural stopping. Primary audit suffixes used the last 1,200 inner objects, with smaller suffixes for some costly controls. Position, ID and field are excluded as predictive features. Boundary migrations, duplicate/blended keys, repeated observations and earlier analyses limit independence.
+- Of 2,400 outer objects per scene, the counts previously present in earlier fits were 2400, 2400, 2399, 2399, 2399, 2399, 2399 and 2398. WFD checks used two 50,000-object TS2 one-year feature panels. They covered batching, tails and predicted disagreements.
+- A uses internal TS1 edges 0.32/0.47/0.61/0.78, TS2 0.42/0.64/0.87/1.20, equality to the right. TS2 splits the grid cell [.86,.88) equally at .87. Analytic Gaussian and Student-t class probabilities include tails. Adjusted hard decisions use prior weights. Zero-frequency classes invalidate that adjustment, and a deletion test using only the omitted truth class admits a constant correct answer.
+- CRPS assumes uniform within each of 150 grid cells on [0,1.5] for TS1 and [0,3] for TS2, with score and truth conditional on being in range. The audit checked TS1 clipping, exclusion and expanded support. B groups actual assignments using fixed quadratic logits on standardized magnitude–color coordinates, with inverse-frequency decision. Stack raw mass, rescale to group counts and add a $10^{-12}$ count floor on both sides. Report occupancy-weighted KL in bits and separate moment/width scores. Empty truth or assignment groups yield undefined B.
+
+## Main dispositions
+
+| Mechanism | Controlling check | Disposition |
+| --- | --- | --- |
+| Joint atom fit | Same state set gives 0.04109 versus 0.05539 for frozen pairs, in all eight scenes and both main suffix blocks. Independent 22 states 0.03668. Nominally matched cold 192-parameter bank 0.04327. | Useful sharing in a constrained model, with capacity and continuous-mixture counterexamples. |
+| Physical geometry | At common start, 47 tangent directions per atom versus reversed and spline bases. At penalty 3 physical improvement in all eight, at penalty 30 one spline reversal. | Evidence for a conditional physical inductive bias. |
+| Inference and random effects | Small GH5 panels shifted redshift posterior TV by about 0.22 under continuous integration. Continuous retraining gave observation/projected rank-one means 0.03438/0.03337 with projected wins in five scenes. | Continuous integration and optimizer matter. Noise floor, mean structure and higher rank compete as explanations. |
+| Content and position | Learned sites largely account for the motif gain. Shift-only and random motif with learned shifts approach the full model. When allowed, a global rest-frame shift trades off with redshift. | Restricted local tests with unresolved physical anchors. |
+| Routing and compression | Hard VQ loses to MLP on CRPS in all scenes. In physical joint fit, an intercept-only gate 0.05175 matches full query 0.05181. CDF coding helps at the same payload. | Distinguish predictive compression, routing dependency and full compute cost. |
+| Supervision | Near-shuffles, teacher, equal observation schedules and no-label controls leave an advantage for actual many-band labels on faint R. Prior-only updates recover much of the physical-model gain. | Proxy behavior on true missing R and growth of the physical dictionary remain unresolved. |
+| Selection | Known-selection refit 0.20002 → 0.05240 mean TV after a solver repair. Derivation and observable-equivalent unknown-selection worlds replace the older impossibility claim. | Identified under stated known kernels. Unknown selection needs new information or bounds. |
+| Population and joint inference | Local calibration changes B. Moment loss can improve while B KL worsens. Correct redshift-conditional transfer rescues one- or four-code uncertainty calculations in synthetic generators. | Finite validation and model-conditional simulation only. |
+
+Original scalar scores for 136 panels were independently replayed with maximum absolute discrepancies at floating-point precision. Two saved prediction archives for profile and inflated noise used default inference settings. Corrected predictions recover the table values. Original known-redshift held-band reconstruction used the default inference rule even in modified-rule panels. Main inverse problems were checked with first-order gaps, label-permuted responses, response resampling and anchor controls. Some stiff growth fits remained sensitive to optimizer limits. No new independent sky, WFD truth, eligibility ruling or cosmological ranking follows from numerical agreement.
+
+See [evidence tables](../../results/README.md), [selection replay](../../experiments/selection_replay.py) and [research questions](../open_questions.md).
